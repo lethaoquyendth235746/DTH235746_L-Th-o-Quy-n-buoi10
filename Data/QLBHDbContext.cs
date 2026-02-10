@@ -18,6 +18,7 @@ namespace QuanLyBanHang.Data
         public DbSet<KhachHang> KhachHang { get; set; }
         public DbSet<HoaDon> HoaDon { get; set; }
         public DbSet<HoaDon_ChiTiet> HoaDon_ChiTiet { get; set; }
+        public object KhachHangs { get; internal set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

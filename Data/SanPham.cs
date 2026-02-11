@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,4 +22,6 @@ namespace QuanLyBanHang.Data
         public virtual LoaiSanPham LoaiSanPham { get; set; } = null!;
         public virtual HangSanXuat HangSanXuat { get; set; } = null!;
     }
+    
+    
 }

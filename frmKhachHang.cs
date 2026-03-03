@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using QuanLyBanHang.Data;
+
 namespace QuanLyBanHang
 {
     public partial class frmKhachHang : Form
@@ -21,92 +22,113 @@ namespace QuanLyBanHang
         }
         private void BatTatChucNang(bool giaTri)
         {
-            btnThem.Enabled = giaTri;
-            btnSua.Enabled = giaTri;
-            btnXoa.Enabled = giaTri;
-            btnLuu.Enabled = !giaTri;
-            btnHuyBo.Enabled = !giaTri;
-            txtHoVaTen.Enabled = !giaTri;
-            txtDiaChi.Enabled = !giaTri;
-            txtDienThoai.Enabled = !giaTri;
+            btnLuu.Enabled = giaTri;
+            btnHuyBo.Enabled = giaTri;
+            txtHoVaTen.Enabled = giaTri;
+            txtDienThoai.Enabled = giaTri;
+            txtDiachi.Enabled = giaTri;
+            btnThem.Enabled = !giaTri;
+            btnSua.Enabled = !giaTri;
+            btnXoa.Enabled = !giaTri;
+            btnTimKiem.Enabled = !giaTri;
+            btnNhap.Enabled = !giaTri;
+            btnXuat.Enabled = !giaTri;
         }
-
-        private void frmKhachHang_Load(object sender, EventArgs e)
+        private void LoadDuLieu()
         {
-            BatTatChucNang(false);
-            List<KhachHang> kh=new List<KhachHang>();
-            kh=context.KhachHang.ToList();
+            List<Data.KhachHang> kh = context.KhachHang.ToList();
 
-            BindingSource bindingSource=new BindingSource();
+            BindingSource bindingSource = new BindingSource();
             bindingSource.DataSource = kh;
 
             txtHoVaTen.DataBindings.Clear();
-            txtHoVaTen.DataBindings.Add("Text", bindingSource, "HoVaTen",false,DataSourceUpdateMode.Never);
-            txtDiaChi.DataBindings.Clear();
-            txtDiaChi.DataBindings.Add("Text", bindingSource, "DiaChi", false, DataSourceUpdateMode.Never);
+            txtHoVaTen.DataBindings.Add("Text", bindingSource, "HoVaTen");
+
             txtDienThoai.DataBindings.Clear();
-            txtDienThoai.DataBindings.Add("Text", bindingSource, "DienThoai", false, DataSourceUpdateMode.Never);
+            txtDienThoai.DataBindings.Add("Text", bindingSource, "DienThoai");
+
+            txtDiachi.DataBindings.Clear();
+            txtDiachi.DataBindings.Add("Text", bindingSource, "DiaChi");
+
             dataGridView1.DataSource = bindingSource;
         }
-        
+        private void frmKhachHang_Load(object sender, EventArgs e)
+        {
+            BatTatChucNang(false);
+            //BatTatChucNang(false);
+            LoadDuLieu();
+        }
 
         private void btnThem_Click(object sender, EventArgs e)
         {
             xuLyThem = true;
             BatTatChucNang(true);
-            txtDiaChi.Clear();
-            txtDienThoai.Clear();
             txtHoVaTen.Clear();
+            txtDienThoai.Clear();
+            txtDiachi.Clear();
         }
 
         private void btnSua_Click(object sender, EventArgs e)
         {
             xuLyThem = false;
             BatTatChucNang(true);
-            id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value.ToString());
+            id = (int)dataGridView1.CurrentRow.Cells["Id"].Value;
+            // id = Convert.ToInt32(DataGridView1.CurrentRow.Cells["ID"].Value.ToString());
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtHoVaTen.Text))
             {
-                MessageBox.Show("Họ và tên không được để trống!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Vui lòng nhập họ và tên khách hàng!",
+                                "Lỗi",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                return;
+            }
+
+            if (xuLyThem)
+            {
+                Data.KhachHang kh = new Data.KhachHang();
+                kh.HoVaTen = txtHoVaTen.Text;
+                kh.DienThoai = txtDienThoai.Text;
+                kh.DiaChi = txtDiachi.Text;
+
+                context.KhachHang.Add(kh);
+                context.SaveChanges();
+
+                MessageBox.Show("Thêm thành công!");
             }
             else
             {
-                if (xuLyThem)
+                Data.KhachHang kh = context.KhachHang.Find(id);
+                if (kh != null)
                 {
-                    KhachHang kh = new KhachHang();
                     kh.HoVaTen = txtHoVaTen.Text;
-                    kh.DiaChi = txtDiaChi.Text;
                     kh.DienThoai = txtDienThoai.Text;
-                    context.KhachHang.Add(kh);
+                    kh.DiaChi = txtDiachi.Text;
 
                     context.SaveChanges();
-                }
-                else
-                {
-                    KhachHang kh = context.KhachHang.Find(id);
-                    if (kh != null)
-                    {
-                        kh.HoVaTen = txtHoVaTen.Text;
-                        kh.DiaChi = txtDiaChi.Text;
-                        kh.DienThoai = txtDienThoai.Text;
-                        context.KhachHang.Update(kh);
-                        context.SaveChanges();
-                    }
-                }
-                 frmKhachHang_Load(sender, e);
-               
 
+                    MessageBox.Show("Cập nhật thành công!");
+                }
             }
+
+            BatTatChucNang(false);
+            LoadDuLieu();
+
+        }
+
+        private void txtHoVaTen_TextChanged(object sender, EventArgs e)
+        {
+
         }
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Bạn có chắc chắn muốn xóa khách hàng này không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show("Xác nhận xóa khách hàng" + txtHoVaTen.Text + "?", "Xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value.ToString());
+                id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value.ToString());
                 KhachHang kh = context.KhachHang.Find(id);
                 if (kh != null)
                 {
@@ -114,6 +136,7 @@ namespace QuanLyBanHang
 
                 }
                 context.SaveChanges();
+
                 frmKhachHang_Load(sender, e);
             }
         }

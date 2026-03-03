@@ -13,6 +13,8 @@ namespace QuanLyBanHang.Data
         public int SanPhamID { get; set; }
         public int SoLuongBan { get; set; }
         public int DonGiaBan { get; set; }
+        public string TenSanPham { get; set; }
+        public int ThanhTien { get; set; }
         public virtual HoaDon HoaDon { get; set; } = null!;
         public virtual SanPham SanPham { get; set; } = null!;
     }

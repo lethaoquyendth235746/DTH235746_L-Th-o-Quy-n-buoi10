@@ -11,7 +11,8 @@ namespace QuanLyBanHang
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new frmKhachHang());
+            AppContext.SetSwitch("System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization", true);
+            Application.Run(new frmMain());
         }
     }
 }

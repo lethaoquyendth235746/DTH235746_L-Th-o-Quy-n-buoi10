@@ -33,6 +33,8 @@
             ID = new DataGridViewTextBoxColumn();
             TenHangSanXuat = new DataGridViewTextBoxColumn();
             groupBox1 = new GroupBox();
+            btnXuat = new Button();
+            btnNhap = new Button();
             txtTenHangSanXuat = new TextBox();
             label1 = new Label();
             btnThoat = new Button();
@@ -49,7 +51,7 @@
             // groupBox2
             // 
             groupBox2.Controls.Add(dataGridView);
-            groupBox2.Location = new Point(10, 123);
+            groupBox2.Location = new Point(1, 168);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(780, 320);
             groupBox2.TabIndex = 7;
@@ -91,6 +93,8 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnXuat);
+            groupBox1.Controls.Add(btnNhap);
             groupBox1.Controls.Add(txtTenHangSanXuat);
             groupBox1.Controls.Add(label1);
             groupBox1.Controls.Add(btnThoat);
@@ -101,10 +105,30 @@
             groupBox1.Controls.Add(btnXoa);
             groupBox1.Location = new Point(10, 7);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(780, 110);
+            groupBox1.Size = new Size(780, 155);
             groupBox1.TabIndex = 6;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin hãng sản xuất";
+            // 
+            // btnXuat
+            // 
+            btnXuat.Location = new Point(264, 92);
+            btnXuat.Name = "btnXuat";
+            btnXuat.Size = new Size(94, 29);
+            btnXuat.TabIndex = 4;
+            btnXuat.Text = "Xuất";
+            btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
+            // 
+            // btnNhap
+            // 
+            btnNhap.Location = new Point(167, 94);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(94, 29);
+            btnNhap.TabIndex = 5;
+            btnNhap.Text = "Nhập";
+            btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // txtTenHangSanXuat
             // 
@@ -187,7 +211,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(804, 450);
+            ClientSize = new Size(804, 531);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "frmHangSanXuat";
@@ -215,5 +239,7 @@
         private Button btnXoa;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn TenHangSanXuat;
+        private Button btnXuat;
+        private Button btnNhap;
     }
 }

@@ -40,6 +40,8 @@
             ID = new DataGridViewTextBoxColumn();
             TenLoai = new DataGridViewTextBoxColumn();
             groupBox1 = new GroupBox();
+            btnXuat = new Button();
+            btnNhap = new Button();
             groupBox2 = new GroupBox();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             groupBox1.SuspendLayout();
@@ -158,6 +160,8 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnXuat);
+            groupBox1.Controls.Add(btnNhap);
             groupBox1.Controls.Add(txtTenLoai);
             groupBox1.Controls.Add(label1);
             groupBox1.Controls.Add(btnThoat);
@@ -168,15 +172,35 @@
             groupBox1.Controls.Add(btnXoa);
             groupBox1.Location = new Point(2, 12);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(780, 110);
+            groupBox1.Size = new Size(780, 162);
             groupBox1.TabIndex = 4;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin loại sản phẩm";
             // 
+            // btnXuat
+            // 
+            btnXuat.Location = new Point(267, 94);
+            btnXuat.Name = "btnXuat";
+            btnXuat.Size = new Size(94, 29);
+            btnXuat.TabIndex = 3;
+            btnXuat.Text = "Xuất";
+            btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
+            // 
+            // btnNhap
+            // 
+            btnNhap.Location = new Point(170, 96);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(94, 29);
+            btnNhap.TabIndex = 3;
+            btnNhap.Text = "Nhập";
+            btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
+            // 
             // groupBox2
             // 
             groupBox2.Controls.Add(dataGridView);
-            groupBox2.Location = new Point(2, 128);
+            groupBox2.Location = new Point(12, 180);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(780, 320);
             groupBox2.TabIndex = 5;
@@ -187,7 +211,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(798, 452);
+            ClientSize = new Size(816, 512);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "frmLoaiSanPham";
@@ -215,5 +239,7 @@
         private GroupBox groupBox2;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn TenLoai;
+        private Button btnXuat;
+        private Button btnNhap;
     }
 }

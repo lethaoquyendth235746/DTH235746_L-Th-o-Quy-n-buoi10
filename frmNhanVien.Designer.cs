@@ -228,6 +228,7 @@
             btnxuat.TabIndex = 2;
             btnxuat.Text = "Xuất...";
             btnxuat.UseVisualStyleBackColor = true;
+            btnxuat.Click += btnxuat_Click;
             // 
             // btnNhap
             // 
@@ -237,6 +238,7 @@
             btnNhap.TabIndex = 2;
             btnNhap.Text = "Nhập...";
             btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // dataGridView1
             // 
